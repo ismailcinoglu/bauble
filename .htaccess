@@ -1,0 +1,36 @@
+# Bauble — Apache ayarları / Apache settings
+DirectoryIndex index.php
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # İsteğe bağlı: site Cloudflare arkasındaysa doğrudan sunucu erişimini kapatmak için açın (# işaretlerini kaldırın).
+  # Optional: if the site is behind Cloudflare, uncomment to refuse direct-to-origin requests.
+  # (Bu bir erişim kontrolü değildir; gerçek koruma için Cloudflare "Authenticated Origin Pulls" kullanın.)
+  # RewriteCond %{HTTP:CF-Ray} ^$
+  # RewriteRule ^ - [F,L]
+  RewriteCond %{HTTP:X-Forwarded-Proto} =http
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # paylaşım linki / share link: <kurulum>/abc2def → play.php
+  RewriteRule ^([a-hjkmnp-z2-9]{7})/?$ play.php?t=$1 [L,QSA]
+  # ChatGPT / Claude MCP sunucusu
+  RewriteRule ^mcp/?$ mcp.php [L]
+  RewriteRule ^ - [L]
+</IfModule>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; img-src 'self' data: blob: https://i.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'"
+  <FilesMatch "^admin\.html$">
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com; frame-src https://www.youtube.com; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'none'"
+    Header set X-Robots-Tag "noindex, nofollow"
+    Header set Referrer-Policy "no-referrer"
+  </FilesMatch>
+</IfModule>
+<FilesMatch "^(inc\.php|config\.php|.*\.zip|.*\.md)$">
+  Require all denied
+</FilesMatch>

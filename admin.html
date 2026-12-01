@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Bauble · Yönetim</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Baloo 2',sans-serif;background:#0d1b3e;color:#fff;margin:0;padding:16px;max-width:900px;margin:auto}
+h1{margin:4px 0} h2{margin:24px 0 8px}
+.card{background:#fff8ec;color:#2a1d15;border-radius:16px;padding:14px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:6px;border-bottom:1px solid #eadfcb;text-align:left;vertical-align:middle}
+input{font:600 15px 'Baloo 2';width:64px;padding:4px 6px;border-radius:8px;border:2px solid #e1d3bb}
+input.ids{width:230px}
+button{font:800 15px 'Baloo 2';border:0;border-radius:10px;padding:6px 12px;background:#1f7a4c;color:#fff;cursor:pointer}
+button.red{background:#d7263d} button.gold{background:#ffc93c;color:#2a1d15}
+#tv{position:sticky;top:8px;z-index:5;background:#141414;border-radius:14px;padding:8px;display:flex;gap:12px;align-items:center}
+#tvInfo{font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}
+.kpi div{background:#fff;border-radius:12px;padding:8px 10px;border:2px solid #eadfcb}
+.kpi b{display:block;font-size:26px;line-height:1.1}
+.kpi span{font-size:13px;opacity:.7}
+.rng{float:right;display:flex;gap:6px}.rng button{background:#ffffff22;padding:4px 10px;font-size:14px}.rng button.on{background:#ffc93c;color:#2a1d15}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 18px}
+.card h3{margin:14px 0 6px;font-size:17px}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0}.bar span{width:130px;font-size:14px}.bar i{display:block;height:20px;background:#1f7a4c;border-radius:6px;min-width:2px}.bar b{font-size:14px}
+.hours{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:2px solid #eadfcb}.hours div{flex:1;background:#d7263d;border-radius:4px 4px 0 0;position:relative}.hours div small{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;opacity:.6}
+#stats td,#stats th{text-align:right;white-space:nowrap} #stats td:first-child,#stats th:first-child{text-align:left}
+.muted{opacity:.65;font-size:13px}
+</style>
+</head>
+<body>
+<h1>🎄 Bauble · yönetim</h1>
+<p class="muted">Bu sayfanın linkini kimseyle paylaşma (adresteki #k=… yönetim şifresidir). Kesit ayarları tüm ağaçlardaki ses kütüphanesini etkiler.</p>
+<div id="tv"><div id="yt"></div><div><div id="tvInfo">Bir kesitin ▶︎ düğmesine bas</div><div class="muted">Başlangıç (sn) ve süreyi değiştir, tekrar dinle, en sonda "Kaydet"e bas.</div></div></div>
+
+<h2>👀 Ziyaretçiler <span class="rng" id="rng"><button data-r="1">Bugün</button><button data-r="7" class="on">7 gün</button><button data-r="30">30 gün</button></span></h2>
+<div class="card"><div id="vkpi" class="kpi"></div>
+<h3>Huni (tekil kişi)</h3><div id="funnel"></div>
+<div class="grid2"><div><h3>🌍 Ülke</h3><table id="tcc"></table></div><div><h3>🏙️ Şehir</h3><table id="tcity"></table><p class="muted" id="cityNote"></p></div>
+<div><h3>📱 Cihaz</h3><table id="tdev"></table></div><div><h3>🧭 Tarayıcı</h3><table id="tbr"></table></div>
+<div><h3>🔗 Nereden geldi</h3><table id="tsrc"></table></div><div><h3>🤖 Link önizlemeleri (paylaşım sinyali)</h3><table id="tbots"></table></div></div>
+<h3>🕒 Saatlere göre görüntüleme</h3><div id="hours" class="hours"></div>
+<h3>🌐 En aktif IP'ler (kısaltılmış)</h3><div style="overflow-x:auto"><table id="tips"></table></div>
+<h3>🛰️ Son ziyaretler</h3><div style="overflow-x:auto;max-height:340px"><table id="trecent"></table></div>
+<p class="muted">Anonim: IP'nin tamamı tutulmaz (son iki hanesi silinir), ziyaretçi özeti her gün değişir. Kayıtlar 60 gün sonra silinir.</p></div>
+
+<h2>📊 Kampanya istatistikleri</h2>
+<div class="card"><div id="kpi" class="kpi"></div><div style="overflow-x:auto"><table id="stats"></table></div>
+<p class="muted">Kişisel veri yok, yalnızca günlük sayaçlar. <b>Oyuncu başına ağaç</b> kampanyanın kendi kendine büyüyüp büyümediğini gösterir: her ağaç ortalama "ağaç başına oyuncu" kadar kişi getirir; bu iki sayının çarpımı 1'in üstündeyse uygulama reklamsız yayılıyor demektir.</p></div>
+<h2>🧯 Son hatalar</h2>
+<div class="card"><pre id="errs" style="white-space:pre-wrap;font-size:12px;margin:0;max-height:260px;overflow:auto">…</pre></div>
+
+<h2>🎵 Müzik kesitleri</h2>
+<div class="card"><table id="cueTable"></table><p><button class="gold" id="saveCues">💾 Kaydet</button> <span id="saveMsg"></span></p></div>
+
+<h2>🌲 Oluşturulan ağaçlar <span id="tcount" class="muted"></span></h2>
+<div class="card"><table id="entries"></table></div>
+
+<script src="assets/data.js?v=6"></script>
+<script src="assets/common.js?v=6"></script>
+<script>
+const KEY=(location.hash.match(/k=([a-f0-9]+)/)||[])[1]||'';
+const $=s=>document.querySelector(s);
+let OVR={}, yt=null, stopT=null;
+async function api(a,body){const r=await fetch('api.php?a='+a,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({key:KEY},body))}:{});return r.json();}
+function cur(k){const b=CUES[k],o=OVR[k]||{};return{ids:(o.ids&&o.ids.length?o.ids:b.ids),s:o.s!=null?o.s:b.s,d:o.d!=null?o.d:b.d,t:b.t};}
+function used(k){const u=[];if(LIB.ok.includes(k))u.push('doğru');if(LIB.no.includes(k))u.push('yanlış');if(THEMES.includes(k))u.push('tema');return u.join(', ')||'şablon';}
+function renderCues(){
+  $('#cueTable').innerHTML='<tr><th></th><th>Kesit</th><th>Başlangıç</th><th>Süre</th><th>YouTube id\'leri (virgülle)</th></tr>'+Object.keys(CUES).map(k=>{const c=cur(k);return `<tr data-k="${k}"><td><button class="play">▶︎</button></td><td><b>${c.t}</b><div class="muted">${k} · ${used(k)}</div></td><td><input class="s" type="number" step="0.5" value="${c.s}"></td><td><input class="d" type="number" step="0.5" value="${c.d}"></td><td><input class="ids" value="${c.ids.join(',')}"></td></tr>`}).join('');
+  document.querySelectorAll('#cueTable .play').forEach(b=>b.onclick=()=>{const tr=b.closest('tr');const s=+tr.querySelector('.s').value,d=+tr.querySelector('.d').value,id=tr.querySelector('.ids').value.split(',')[0].trim();$('#tvInfo').textContent=CUES[tr.dataset.k].t+' · '+s+' sn → '+(s+d)+' sn';yt.loadVideoById({videoId:id,startSeconds:s,endSeconds:s+d});clearTimeout(stopT);stopT=setTimeout(()=>yt.pauseVideo(),(d+1.5)*1000);});
+}
+$('#saveCues').onclick=async()=>{const cues={};document.querySelectorAll('#cueTable tr[data-k]').forEach(tr=>{const k=tr.dataset.k;cues[k]={s:+tr.querySelector('.s').value,d:+tr.querySelector('.d').value,ids:tr.querySelector('.ids').value.split(',').map(x=>x.trim()).filter(Boolean)};});const r=await api('savecues',{cues});$('#saveMsg').textContent=r.ok?'Kaydedildi ✅ ('+r.n+' kesit)':'Hata: '+(r.err||'');};
+async function loadEntries(){const r=await api('atrees',{});if(!r.ok){$('#entries').innerHTML='<tr><td>Anahtar hatalı. Linkin sonunda #k=… olmalı.</td></tr>';return;}
+  $('#tcount').textContent='· '+r.total+' ağaç';
+  $('#entries').innerHTML='<tr><th>Sahibi</th><th>Soru</th><th>Oynayan</th><th>Oluşturma</th><th></th></tr>'+r.trees.map(e=>`<tr><td><a href="${e.id}" target="_blank" rel="noopener">${e.n.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</a></td><td>${e.q}</td><td>${e.e}</td><td>${new Date(e.ct*1000).toLocaleString('tr-TR')}</td><td><button class="red" data-id="${e.id}">Sil</button></td></tr>`).join('');
+  document.querySelectorAll('#entries .red').forEach(b=>b.onclick=async()=>{if(!confirm('Bu ağaç ve içindekiler kalıcı olarak silinsin mi?'))return;await api('deltree',{t:b.dataset.id});loadEntries();});}
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:240,height:135,playerVars:{playsinline:1,rel:0}});};
+api('cues').then(r=>{OVR=(r&&r.cues)||{};renderCues();});
+loadEntries();
+const COLS=[['c','Ağaç (web)'],['m','Ağaç (AI)'],['p','Oyun başladı'],['f','Yeni oyuncu'],['r','Tekrar'],['s','Oyuncu hikâyesi'],['so','Sahip hikâyesi'],['sb','Kim nerede'],['w','WhatsApp'],['cp','Link kopya'],['k','“Ben de yapayım”'],['h','HC tıklama'],['en','İngilizce']];
+async function loadStats(){const r=await api('astats',{r:typeof RNG==='undefined'?7:RNG});if(!r.ok)return;
+  const days=Object.keys(r.days);const sum={};days.forEach(d=>COLS.forEach(([k])=>sum[k]=(sum[k]||0)+(r.days[d][k]||0)));
+  const trees=(sum.c||0)+(sum.m||0),plays=sum.f||0,shares=(sum.s||0)+(sum.so||0)+(sum.sb||0)+(sum.w||0);
+  const kp=[['Şu an yaşayan ağaç',r.live],['Ağaçlardaki oyuncu',r.players],['Toplam ağaç',trees],['Toplam oyuncu',plays],['Paylaşım',shares],['HC tıklaması',sum.h||0],['Oyuncu başına ağaç',plays?(trees/plays).toFixed(2):'–'],['Ağaç başına oyuncu',trees?(plays/trees).toFixed(1):'–']];
+  $('#kpi').innerHTML=kp.map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  $('#stats').innerHTML='<tr><th>Gün</th>'+COLS.map(c=>`<th>${c[1]}</th>`).join('')+'</tr>'+days.slice(0,45).map(d=>'<tr><td>'+d+'</td>'+COLS.map(([k])=>`<td>${r.days[d][k]||''}</td>`).join('')+'</tr>').join('');
+  $('#errs').textContent=r.log.length?r.log.join('\n'):'Hata yok 🎉';
+  renderVisits(r.v);}
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const flag=cc=>/^[A-Z]{2}$/.test(cc)?String.fromCodePoint(...[...cc].map(c=>127397+c.charCodeAt(0)))+' '+cc:(cc==='XX'||cc==='T1'?'Bilinmiyor/Tor':E(cc||'?'));
+function tbl(id,obj,fmt){const e=Object.entries(obj||{});const tot=e.reduce((a,[,n])=>a+n,0)||1;$(id).innerHTML=e.length?e.map(([k,n])=>`<tr><td>${fmt?fmt(k):E(k)}</td><td style="text-align:right">${n}</td><td style="width:40%"><div class="bar"><i style="width:${Math.round(n/tot*100)}%"></i><b>${Math.round(n/tot*100)}%</b></div></td></tr>`).join(''):'<tr><td class="muted">Henüz veri yok</td></tr>';}
+function renderVisits(v){if(!v)return;
+  const f=v.funnel||{};const bots=Object.values(v.bots||{}).reduce((a,b)=>a+b,0);
+  $('#vkpi').innerHTML=[['Sayfa görüntüleme',v.pv],['Tekil ziyaretçi',v.uniq],['Ana sayfa (tekil)',f.home||0],['Ağaç sayfası (tekil)',f.tree||0],['Link önizlemesi',bots],['Ağaç kuran',f.c||0]].map(([l,n])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+  const steps=[['Ağaç sayfasını açtı',f.tree||0],['Oyuna başladı',f.p||0],['Bitirdi',f.f||0],['Ana sayfaya geldi',f.home||0],['Kendi ağacını kurdu',f.c||0]];const mx=Math.max(1,...steps.map(x=>x[1]));
+  $('#funnel').innerHTML=steps.map(([l,n],i)=>`<div class="bar"><span>${l}</span><i style="width:${Math.round(n/mx*60)}%"></i><b>${n}${i&&steps[0][1]?' · %'+Math.round(n/steps[0][1]*100):''}</b></div>`).join('');
+  tbl('#tcc',v.cc,flag);tbl('#tcity',v.city);tbl('#tdev',v.dev);tbl('#tbr',v.br);tbl('#tsrc',v.src);tbl('#tbots',v.bots);
+  $('#cityNote').textContent=v.city_on?'':'Şehir için Cloudflare\'da “Add visitor location headers” açık olmalı.';
+  const hm=Math.max(1,...v.hour);$('#hours').innerHTML=v.hour.map((n,h)=>`<div style="height:${Math.round(n/hm*100)}%" title="${h}:00 · ${n}"><small>${h}</small></div>`).join('');
+  $('#tips').innerHTML='<tr><th>IP</th><th>Ülke</th><th>Olay</th><th>Gün-kişi</th><th>Ağaç kurdu</th><th>Bitirdi</th></tr>'+Object.entries(v.ips||{}).map(([ip,x])=>`<tr><td>${E(ip)}</td><td>${flag(x.cc)}</td><td>${x.n}</td><td>${x.v}</td><td>${x.c}</td><td>${x.f}</td></tr>`).join('');
+  $('#trecent').innerHTML='<tr><th>Saat</th><th>Sayfa</th><th>Konum</th><th>Cihaz</th><th>Tarayıcı</th><th>Kaynak</th><th>IP</th></tr>'+(v.recent||[]).map(x=>`<tr><td>${new Date(x[0]*1000).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${{home:'Ana sayfa',tree:'Ağaç',priv:'Gizlilik'}[x[1]]||E(x[1])}</td><td>${flag(x[2])}${x[3]?' · '+E(x[3]):''}</td><td>${E(x[4])}</td><td>${E(x[5])}</td><td>${E(x[6])}</td><td>${E(x[7])}</td></tr>`).join('');}
+let RNG=7;document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{RNG=+b.dataset.r;document.querySelectorAll('#rng button').forEach(x=>x.classList.toggle('on',x===b));loadStats();});
+loadStats();
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>

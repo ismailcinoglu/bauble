@@ -1,0 +1,5 @@
+data/
+nyt-data/
+*.zip
+*.tmp
+.DS_Store
