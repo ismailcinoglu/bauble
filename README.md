@@ -12,6 +12,10 @@ Her arkadaş bir süs topu. Her doğru cevap onu bir dal yukarı taşır. Ağac�
   <img src="docs/home.jpg" width="190" alt="Home"> <img src="docs/intro.jpg" width="190" alt="Tree"> <img src="docs/quiz.jpg" width="190" alt="Question"> <img src="docs/result.jpg" width="190" alt="Result"> <img src="docs/story.jpg" width="190" alt="Story image">
 </p>
 
+> 🎅 **A free, just-for-fun holiday game for the New Year and Christmas season.** Made so friends, families and teams can laugh together over the holidays: build your *“How well do you know me?”* Christmas tree quiz, share it on Instagram, WhatsApp or Snapchat stories, and see who knows you best. No ads, no sign-up. Perfect for New Year's Eve parties, office year-end fun and the holiday group chat.
+>
+> 🎄 **Yılbaşı ve Noel dönemi için yapılmış, tamamen eğlence amaçlı ücretsiz bir oyun.** Arkadaşlar, aileler ve ekipler tatilde birlikte gülsün diye hazırlandı: kendi *“Beni ne kadar tanıyorsun?”* yılbaşı ağacı testini kur, Instagram, WhatsApp ya da Snapchat hikâyende paylaş, seni en iyi kimin tanıdığını gör. Reklam yok, üyelik yok. Yılbaşı gecesi partileri, ofiste yıl sonu eğlencesi ve tatil grup sohbetleri için birebir.
+
 **[English](#english) · [Türkçe](#türkçe)**
 
 ---
@@ -19,6 +23,8 @@ Her arkadaş bir süs topu. Her doğru cevap onu bir dal yukarı taşır. Ağac�
 ## English
 
 ### What is it?
+A **New Year / Christmas party game** built for the holiday season: a festive friendship quiz with a decorated tree, snow, Christmas music and a lot of jokes. It's here so people can have fun together at the end of the year.
+
 Bauble lets anyone build a personal *“How well do you know me?”* quiz in about two minutes, with no account. The owner draws a caricature of themselves, picks funny questions, marks the right answers, chooses music and shares a link. Friends play, and their ornament lands on the owner's Christmas tree: one branch per correct answer, the top for a perfect score.
 
 Plain PHP and vanilla JavaScript, JSON files instead of a database, no build step. Copy the folder onto almost any shared host and it runs.
@@ -120,6 +126,8 @@ Code comments are mostly in Turkish. Contributions in either language are welcom
 ## Türkçe
 
 ### Nedir?
+Yılbaşı ve Noel dönemine özel bir **yılbaşı parti oyunu**: süslü ağaç, kar, yılbaşı şarkıları ve bolca espriyle dolu bir arkadaşlık testi. Yıl sonunda insanlar birlikte eğlensin diye yapıldı.
+
 Bauble ile herkes, üyelik olmadan, yaklaşık iki dakikada kendine özel bir *“Beni ne kadar tanıyorsun?”* testi kurar. Ağaç sahibi karikatürünü çizer, komik soruları seçer, doğru cevapları işaretler, müziği seçer ve linki paylaşır. Arkadaşları oynar; süs topları sahibin yılbaşı ağacına asılır. Her doğru cevap bir dal yukarı, tam puan ise tepe demek.
 
 Saf PHP ve düz JavaScript ile yazıldı. Veritabanı yerine JSON dosyaları kullanıyor, derleme adımı yok. Klasörü hemen her paylaşımlı hostinge kopyalaman yeterli.
@@ -188,3 +196,7 @@ Seslerin anında çalabilmesi için doğru cevaplar oyuncunun tarayıcısına g�
 
 ### Lisans
 MIT, bkz. [LICENSE](LICENSE). Müzik kesitleri gömülü YouTube videolarıdır ve sahiplerine aittir; Bauble yalnızca video kimliğini ve başlangıç saniyesini saklar.
+
+---
+
+<sub>Keywords / Anahtar kelimeler: New Year game, Christmas quiz, holiday party game, how well do you know me quiz, friendship test, Christmas tree game, New Year's Eve party, Instagram story quiz, yılbaşı oyunu, yılbaşı testi, yeni yıl oyunu, beni ne kadar tanıyorsun testi, arkadaşlık testi, yılbaşı ağacı, yılbaşı partisi oyunu, Noel oyunu.</sub>
